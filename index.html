@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <title>Interstellar Robotics — Starbound</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Interstellar Robotics home"><span class="brand-mark">✳</span><span><b>INTERSTELLAR</b><small>ROBOTICS · FLIGHT DIVISION</small></span></a>
+      <div class="header-status"><span class="live-dot"></span> EXPLORATION LOG <span id="log-count">01</span><span class="header-divider"></span> SECTOR <b id="sector-code-top">ORION–7</b></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="game-layout">
+      <aside class="left-rail">
+        <div class="eyebrow">MISSION CONTROL</div>
+        <div class="pilot-card"><div class="pilot-avatar">IR</div><div><b>ROOKIE PILOT</b><small>EXPLORER CLASS I</small></div><div class="signal">●</div></div>
+        <div class="stat-label"><span>HULL INTEGRITY</span><b id="hull-value">100%</b></div><div class="meter"><i id="hull-meter"></i></div>
+        <div class="stat-label fuel-label"><span>ION FUEL</span><b id="fuel-value">100%</b></div><div class="meter fuel-meter"><i id="fuel-meter"></i></div>
+        <div class="section-heading"><span>SHIP SYSTEMS</span><span class="tiny-diamond">◆</span></div>
+        <div class="system-row"><span class="system-icon">⌁</span><span>Thruster output</span><b id="thruster-level">01</b></div>
+        <div class="system-row"><span class="system-icon">◉</span><span>Shield array</span><b id="shield-level">01</b></div>
+        <div class="system-row"><span class="system-icon">⌖</span><span>Scanner range</span><b id="scanner-level">01</b></div>
+        <div class="system-row"><span class="system-icon">✧</span><span>Pulse blaster</span><b>SPACE</b></div>
+        <div class="left-tip"><span>✦</span><div><b>FLIGHT TIP</b><p>Stay close to a planet to reveal the upgrades hidden in its orbit.</p></div></div>
+        <div class="left-footer">STAR CHARTS UPDATED<br><span>STARDATE 2387.04</span></div>
+      </aside>
+      <section class="flight-deck">
+        <div class="deck-head"><div><div class="eyebrow">DEEP SPACE · FRONTIER ZONE</div><h1>Beyond the <em>known.</em></h1></div><div class="coords"><span class="live-dot"></span><span>POSITION <b id="coords">0.00 · 0.00</b></span></div></div>
+        <div class="viewport" id="viewport">
+          <canvas id="space" aria-label="Fly your rocket through space with WASD or arrow keys"></canvas>
+          <div class="canvas-shade"></div>
+          <div class="sector-tag"><span>◈</span> <span id="sector-name">ORION FRONTIER</span> <i>·</i> <span id="sector-code">ORION–7</span></div>
+          <button class="camera-indicator" id="camera-view" type="button" aria-label="Change camera view">CAMERA · <span id="camera-name">FOLLOW</span> <kbd>C</kbd></button>
+          <div class="warp-overlay hidden" id="warp-overlay"><span>INTERSTELLAR DRIVE</span><b>WARPING</b><i>✦</i></div>
+          <div class="warp-overlay hidden" id="boarding-overlay"><span>RAIDER VESSEL DISABLED</span><b>DOCKING</b><i>◈</i></div>
+          <div class="combat-banner hidden" id="combat-banner">⚠ HOSTILE CONTACT · SPACE TO FIRE</div>
+          <div class="boss-bar hidden" id="boss-bar"><span id="boss-name">PLANETARY GUARDIAN</span><div><i id="boss-health-fill"></i></div><b id="boss-health-text">100%</b></div>
+          <div class="radar"><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-sweep"></div><span class="radar-ship">▲</span><i class="radar-dot dot-a"></i><i class="radar-dot dot-b"></i><i class="radar-dot dot-c"></i><b>SCAN</b></div>
+          <div class="toast" id="toast"></div>
+          <div class="nearby-prompt" id="nearby-prompt"><span>◉</span> <b id="prompt-title">PLANET IN RANGE</b><small id="prompt-action">Press <kbd>Y</kbd> to land</small><button id="interact-button" type="button" aria-label="Interact">Y · INTERACT</button></div>
+          <div class="board-hud hidden" id="board-hud"><b>BOARDING · <span id="enemy-ship-name">RAIDER VESSEL</span></b><span id="crew-status">CREW HOSTILE</span><span id="scrap-status">SALVAGE 8</span><span id="weapon-status">WEAPON PULSE BLASTER</span><span>WASD WALK · SPACE FIRE</span><span>Y USE ARMORY</span><span>F RETURN</span></div>
+          <div class="surface-hud hidden" id="surface-hud"><b>ON FOOT · <span id="land-planet-name">VESPER</span></b><span id="suit-status">SUIT 100%</span><span>WASD WALK · C FIRST PERSON</span><span><kbd>SPACE</kbd> FIRE</span><span><kbd>Y</kbd> COLLECT</span><span><kbd>Q</kbd> TALK</span><span><kbd>F</kbd> RETURN TO SHIP</span><span class="artifact-distance" id="land-artifact-status">SCANNING FOR ARTIFACT</span></div>
+          <div class="flight-controls" id="flight-controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> FLIGHT</span><i></i><span><kbd>SHIFT</kbd> BOOST</span><i></i><span><kbd>SPACE</kbd> FIRE</span><i></i><span><kbd>Y</kbd> LAND</span></div>
+          <div class="touch-controls" id="touch-controls" aria-label="Touch game controls"><div class="touch-pad"><button data-key="w" aria-label="Move up">▲</button><button data-key="a" aria-label="Move left">◀</button><button data-key="s" aria-label="Move down">▼</button><button data-key="d" aria-label="Move right">▶</button></div><div class="touch-actions"><button data-action="camera">CAMERA</button><button data-key="Shift">BOOST</button><button data-key=" " class="touch-fire">FIRE</button><button data-action="y">Y · INTERACT</button><button data-action="q">TALK</button><button data-action="f">TAKE OFF / EXIT</button></div></div>
+        </div>
+        <div class="status-strip"><div><span class="strip-icon">⌖</span><span>DESTINATION</span><b id="destination-name">OPEN SPACE</b></div><div class="strip-separator"></div><div><span class="strip-icon gold">✦</span><span>ARTIFACTS</span><b id="artifact-count">0 / 66</b></div><div class="strip-separator"></div><div><span class="strip-icon">◈</span><span>SALVAGE</span><b id="scrap-count">8</b></div><div class="strip-separator"></div><div><span class="strip-icon">◷</span><span>FLIGHT TIME</span><b id="flight-time">00:00</b></div><div class="strip-spacer"></div><button id="map-button" class="map-button">✧ <span>STAR MAP</span><span>↗</span></button></div>
+      </section>
+      <aside class="right-rail">
+        <div class="right-heading"><div><div class="eyebrow">CHARTED SYSTEMS</div><h2>Star map <span>✧</span></h2></div><span class="map-count" id="system-total">06</span></div>
+        <button class="asteroid-card" id="asteroid-destination"><span class="asteroid-badge">☄</span><span><b>ASTEROID BELT</b><small>UNMAPPED DEBRIS FIELD</small></span><span class="planet-state">↗</span></button>
+        <div class="planet-list" id="planet-list"></div>
+        <div class="journey-card"><div class="journey-top"><span>✦</span> YOUR JOURNEY</div><div class="journey-number"><b id="journey-count">01</b><span> / 06 SYSTEMS<br>DISCOVERED</span></div><div class="journey-track"><i id="journey-progress"></i></div><p>Explore every system to complete your star chart.</p></div>
+        <div class="rarity-key"><div class="section-heading"><span>ARTIFACT RARITY</span><span class="tiny-diamond">◆</span></div><div class="rarity-line"><i class="rarity-dot basic"></i>Basic<span>COMMON FINDS</span></div><div class="rarity-line"><i class="rarity-dot rare"></i>Rare<span>UNCOMMON</span></div><div class="rarity-line"><i class="rarity-dot legendary"></i>Legendary<span>EXCEPTIONAL</span></div><div class="rarity-line"><i class="rarity-dot godly"></i>Godly<span>MYTHIC</span></div></div>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><span>✳ &nbsp; INTERSTELLAR ROBOTICS</span><span>BUILT FOR THE CURIOUS <i>✦</i></span><button id="help-button">HOW TO PLAY ↗</button></footer>
+  </main>
+  <section class="title-screen" id="title-screen" aria-label="Starbound start menu"><div class="title-orbit orbit-a"></div><div class="title-orbit orbit-b"></div><div class="title-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS PRESENTS</div><h1>STARBOUND</h1><p class="title-tagline">A universe of your own.</p><div id="launch-home" class="title-actions"><button class="title-primary" id="play-button">PLAY</button><button class="title-secondary" id="customize-button">CUSTOMISE ROCKET</button></div><div id="rocket-customize" class="rocket-customize hidden"><div class="title-eyebrow">HANGAR · SHIP PAINT</div><h2>Choose your rocket</h2><div class="rocket-options"><button data-rocket="gold" class="rocket-option selected"><i class="swatch gold-swatch"></i><b>Interstellar Gold</b><small>BLACK · GOLD · TEAL</small></button><button data-rocket="ice" class="rocket-option"><i class="swatch ice-swatch"></i><b>Arctic Comet</b><small>SLATE · ICE · CYAN</small></button><button data-rocket="nova" class="rocket-option"><i class="swatch nova-swatch"></i><b>Nova Red</b><small>ONYX · CRIMSON · AMBER</small></button><button data-rocket="nebula" class="rocket-option"><i class="swatch nebula-swatch"></i><b>Nebula Violet</b><small>INDIGO · VIOLET · PINK</small></button></div><button class="title-secondary back-button" id="back-menu-button">BACK</button></div><small class="title-footer">WASD TO FLY · EXPLORE THE UNKNOWN</small></div><div class="title-stars"></div></section>
+  <div class="modal hidden" id="modal"><div class="modal-card"><button id="close-modal" class="close-modal">×</button><div id="modal-content"></div></div></div>
+  <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><div class="cutscene-space"><i></i><i></i><i></i><div class="cutscene-emblem" id="cutscene-emblem">✦</div></div><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
+  <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>U died</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
