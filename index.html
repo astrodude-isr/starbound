@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#08090d">
   <title>Interstellar Robotics — Starbound</title>
   <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="game-shell">
@@ -61,6 +62,21 @@
     <footer class="bottom-bar"><span>✳ &nbsp; INTERSTELLAR ROBOTICS</span><span>BUILT FOR THE CURIOUS <i>✦</i></span><button id="help-button">HOW TO PLAY ↗</button></footer>
   </main>
   <section class="title-screen" id="title-screen" aria-label="Starbound start menu"><div class="title-orbit orbit-a"></div><div class="title-orbit orbit-b"></div><div class="title-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS PRESENTS</div><h1>STARBOUND</h1><p class="title-tagline">A universe of your own.</p><div id="launch-home" class="title-actions"><button class="title-primary" id="play-button">PLAY</button><button class="title-secondary" id="customize-button">CUSTOMISE ROCKET</button></div><div id="rocket-customize" class="rocket-customize hidden"><div class="title-eyebrow">HANGAR · SHIP PAINT</div><h2>Choose your rocket</h2><div class="rocket-options"><button data-rocket="gold" class="rocket-option selected"><i class="swatch gold-swatch"></i><b>Interstellar Gold</b><small>BLACK · GOLD · TEAL</small></button><button data-rocket="ice" class="rocket-option"><i class="swatch ice-swatch"></i><b>Arctic Comet</b><small>SLATE · ICE · CYAN</small></button><button data-rocket="nova" class="rocket-option"><i class="swatch nova-swatch"></i><b>Nova Red</b><small>ONYX · CRIMSON · AMBER</small></button><button data-rocket="nebula" class="rocket-option"><i class="swatch nebula-swatch"></i><b>Nebula Violet</b><small>INDIGO · VIOLET · PINK</small></button></div><button class="title-secondary back-button" id="back-menu-button">BACK</button></div><small class="title-footer">WASD TO FLY · EXPLORE THE UNKNOWN</small></div><div class="title-stars"></div></section>
+  <section class="instructions-screen hidden" id="instructions-screen" aria-label="How to play Starbound">
+    <div class="instructions-card" role="dialog" aria-modal="true" aria-labelledby="instructions-title">
+      <div class="title-mark">✦</div>
+      <div class="title-eyebrow">PILOT FIELD GUIDE · QUICK START</div>
+      <h1 id="instructions-title">Your journey starts here.</h1>
+      <p class="instructions-intro">Explore new star systems, land on strange worlds, and collect upgrades to help your ship survive.</p>
+      <div class="instructions-grid">
+        <section><h2>FLY YOUR SHIP</h2><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> steer · <kbd>SHIFT</kbd> boost · <kbd>SPACE</kbd> fire · <kbd>C</kbd> change camera</p><small>In Cockpit view, <kbd>W</kbd>/<kbd>S</kbd> thrust and <kbd>A</kbd>/<kbd>D</kbd> turn. On phones and tablets, use the on-screen controls.</small></section>
+        <section><h2>EXPLORE & GROW</h2><p>Fly near a planet or asteroid and press <kbd>Y</kbd> to land. Walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>; press <kbd>Y</kbd> to collect artifacts, <kbd>Q</kbd> to talk, and <kbd>F</kbd> to return to your ship.</p></section>
+        <section><h2>DISCOVER THE STARS</h2><p>Visit a star and press <kbd>Y</kbd> for a mini-game and rewards. Fly far beyond a system to warp to another one. Fight hostile aliens, dodge asteroids, collect upgrades, and earn salvage for new weapons.</p></section>
+      </div>
+      <div class="instructions-actions"><button class="title-primary" id="instructions-start">LET’S GO</button><button class="title-secondary" id="instructions-skip">SKIP &amp; PLAY</button></div>
+      <small class="instructions-note">Need a reminder later? Choose HOW TO PLAY at the bottom of the game screen.</small>
+    </div>
+  </section>
   <div class="modal hidden" id="modal"><div class="modal-card"><button id="close-modal" class="close-modal">×</button><div id="modal-content"></div></div></div>
   <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><div class="cutscene-space"><i></i><i></i><i></i><div class="cutscene-emblem" id="cutscene-emblem">✦</div></div><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
   <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>U died</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
