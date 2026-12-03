@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Interstellar Robotics: Starbound",
+  "short_name": "Starbound",
+  "description": "Explore star systems, land on strange worlds, and battle planetary guardians.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "orientation": "any",
+  "icons": [
+    { "src": "app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
