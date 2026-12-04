@@ -28,4 +28,5 @@ Cockpit flight uses a perspective view: with W/S thrust, planets and asteroids g
 
 ## Install as an app
 
-Starbound is a Progressive Web App and can be installed on supported phones, tablets, and computers. Open the game over HTTPS, choose **Install Starbound App** from the start screen, and follow the browser prompt. On iPhone/iPad, open the game in Safari and choose **Share → Add to Home Screen**. Once loaded, the game files are cached for offline launch. The browser version remains available at https://astrodude-isr.github.io/starbound/.
+Starbound is a Progressive Web App and can be installed on supported phones, tablets, and computers. Open the game over HTTPS and choose **Install Starbound App** from the start screen. If the browser does not show an install prompt, open the link in Chrome or Safari and use the browser install option. On iPhone/iPad, use Safari **Share → Add to Home Screen**. Once loaded, the game files are cached for offline launch. The browser version remains available at https://astrodude-isr.github.io/starbound/.
+

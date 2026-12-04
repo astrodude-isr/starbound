@@ -13,7 +13,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <main class="game-shell">
@@ -47,7 +47,7 @@
           <div class="warp-overlay hidden" id="boarding-overlay"><span>RAIDER VESSEL DISABLED</span><b>DOCKING</b><i>◈</i></div>
           <div class="combat-banner hidden" id="combat-banner">⚠ HOSTILE CONTACT · SPACE TO FIRE</div>
           <div class="boss-bar hidden" id="boss-bar"><span id="boss-name">PLANETARY GUARDIAN</span><small id="boss-ability">SPECIAL ATTACK</small><div><i id="boss-health-fill"></i></div><b id="boss-health-text">100%</b></div>
-          <div class="radar"><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-sweep"></div><span class="radar-ship">▲</span><i class="radar-dot dot-a"></i><i class="radar-dot dot-b"></i><i class="radar-dot dot-c"></i><b>SCAN</b></div>
+          <div class="radar" role="img" aria-label="Live radar: gold dots are asteroids; red diamonds are hostile alien ships"><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-sweep"></div><div class="radar-contacts" id="radar-contacts"></div><span class="radar-ship">▲</span><b>RADAR</b></div><div class="radar-legend"><span><i class="asteroid-key">●</i> ASTEROID</span><span><i class="hostile-key">◆</i> ALIEN SHIP</span></div>
           <div class="toast" id="toast"></div>
           <div class="nearby-prompt" id="nearby-prompt"><span>◉</span> <b id="prompt-title">PLANET IN RANGE</b><small id="prompt-action">Press <kbd>Y</kbd> to land</small><button id="interact-button" type="button" aria-label="Interact">Y · INTERACT</button></div>
           <div class="board-hud hidden" id="board-hud"><b>BOARDING · <span id="enemy-ship-name">RAIDER VESSEL</span></b><span id="crew-status">CREW HOSTILE</span><span id="scrap-status">SALVAGE 8</span><span id="weapon-status">WEAPON PULSE BLASTER</span><span>WASD WALK · SPACE FIRE</span><span>Y USE ARMORY</span><span>F RETURN</span></div>
@@ -55,7 +55,7 @@
           <div class="flight-controls" id="flight-controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> FLIGHT</span><i></i><span><kbd>SHIFT</kbd> BOOST</span><i></i><span><kbd>SPACE</kbd> FIRE</span><i></i><span><kbd>Y</kbd> LAND</span></div>
           <div class="touch-controls" id="touch-controls" aria-label="Touch game controls"><div class="touch-pad"><button data-key="w" aria-label="Move up">▲</button><button data-key="a" aria-label="Move left">◀</button><button data-key="s" aria-label="Move down">▼</button><button data-key="d" aria-label="Move right">▶</button></div><div class="touch-actions"><button data-action="camera">CAMERA</button><button data-key="Shift">BOOST</button><button data-key=" " class="touch-fire">FIRE</button><button data-action="y">Y · INTERACT</button><button data-action="q">TALK</button><button data-action="f">TAKE OFF / EXIT</button></div></div>
         </div>
-        <div class="status-strip"><div><span class="strip-icon">⌖</span><span>DESTINATION</span><b id="destination-name">OPEN SPACE</b></div><div class="strip-separator"></div><div><span class="strip-icon gold">✦</span><span>ARTIFACTS</span><b id="artifact-count">0 / 80</b></div><div class="strip-separator"></div><div><span class="strip-icon">◈</span><span>SALVAGE</span><b id="scrap-count">8</b></div><div class="strip-separator"></div><div><span class="strip-icon">◷</span><span>FLIGHT TIME</span><b id="flight-time">00:00</b></div><div class="strip-spacer"></div><button id="map-button" class="map-button">✧ <span>STAR MAP</span><span>↗</span></button></div>
+        <div class="status-strip"><div><span class="strip-icon">⌖</span><span>DESTINATION</span><b id="destination-name">OPEN SPACE</b></div><div class="strip-separator"></div><div><span class="strip-icon gold">✦</span><span>PLANETS CHARTED</span><b id="artifact-count">0 / 80</b></div><div class="strip-separator"></div><div><span class="strip-icon">◈</span><span>SALVAGE</span><b id="scrap-count">8</b></div><div class="strip-separator"></div><div><span class="strip-icon">◷</span><span>FLIGHT TIME</span><b id="flight-time">00:00</b></div><div class="strip-spacer"></div><button id="map-button" class="map-button">✧ <span>STAR MAP</span><span>↗</span></button></div>
       </section>
       <aside class="right-rail">
         <div class="right-heading"><div><div class="eyebrow">CHARTED SYSTEMS</div><h2>Star map <span>✧</span></h2></div><span class="map-count" id="system-total">10</span></div>
@@ -75,9 +75,9 @@
       <h1 id="instructions-title">Your journey starts here.</h1>
       <p class="instructions-intro">Explore new star systems, land on strange worlds, and collect upgrades to help your ship survive.</p>
       <div class="instructions-grid">
-        <section><h2>FLY YOUR SHIP</h2><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> steer · <kbd>SHIFT</kbd> boost · <kbd>SPACE</kbd> fire · <kbd>C</kbd> change camera</p><small>In Cockpit view, <kbd>W</kbd>/<kbd>S</kbd> thrust and <kbd>A</kbd>/<kbd>D</kbd> turn. On phones and tablets, use the on-screen controls.</small></section>
+        <section><h2>FLY YOUR SHIP</h2><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> steer · <kbd>SHIFT</kbd> boost · <kbd>SPACE</kbd> fire · <kbd>C</kbd> change camera</p><small>In Cockpit view, <kbd>W</kbd>/<kbd>S</kbd> thrust and <kbd>A</kbd>/<kbd>D</kbd> turn. On phones and tablets, use the on-screen controls. Spend thrust carefully: when ion fuel reaches zero, the run ends.</small></section>
         <section><h2>EXPLORE & GROW</h2><p>Fly near a planet or asteroid and press <kbd>Y</kbd> to land. Walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>; press <kbd>Y</kbd> to collect artifacts, <kbd>Q</kbd> to talk, and <kbd>F</kbd> to return to your ship.</p></section>
-        <section><h2>DISCOVER THE STARS</h2><p>Visit a star and press <kbd>Y</kbd> for a mini-game and rewards. Fly far beyond a system to warp to another one. Fight hostile aliens, dodge asteroids, collect upgrades, and earn salvage for new weapons.</p></section>
+        <section><h2>DISCOVER THE STARS</h2><p>Visit a star and press <kbd>Y</kbd> for a mini-game and rewards. Fly far beyond a system to warp to another one. Fight hostile aliens, dodge asteroids, and earn salvage for new weapons. A planet becomes charted only after you collect its upgrade. Chart all 80 planets to unlock the final scene.</p></section>
       </div>
       <div class="instructions-actions"><button class="title-primary" id="instructions-start">LET’S GO</button><button class="title-secondary" id="instructions-skip">SKIP &amp; PLAY</button></div>
       <small class="instructions-note">Need a reminder later? Choose HOW TO PLAY at the bottom of the game screen.</small>
@@ -85,7 +85,7 @@
   </section>
   <div class="modal hidden" id="modal"><div class="modal-card"><button id="close-modal" class="close-modal">×</button><div id="modal-content"></div></div></div>
   <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><div class="cutscene-space"><i></i><i></i><i></i><div class="cutscene-emblem" id="cutscene-emblem">✦</div></div><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
-  <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>U died</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
+  <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>YOU DIED</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
   <script src="game.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -116,7 +116,14 @@
           installPrompt = null;
           return;
         }
-        modalContent.innerHTML = '<div class="modal-eyebrow">TAKE STARBOUND WITH YOU</div><h2>Install Starbound</h2><p><b>iPhone or iPad:</b> Open this page in Safari, tap Share, then choose “Add to Home Screen.”</p><p><b>Android:</b> Open the browser menu and choose “Install app” or “Add to Home screen.”</p><p><b>Computer:</b> In Chrome or Edge, use the install icon in the address bar or the browser menu’s “Install Starbound” option.</p>';
+        const iosDevice = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const androidDevice = /Android/i.test(navigator.userAgent);
+        const platformSteps = iosDevice
+          ? '<p><b>iPhone or iPad:</b> Open this page in Safari, tap <b>Share</b>, then choose <b>Add to Home Screen</b>.</p>'
+          : androidDevice
+            ? '<p><b>Android:</b> Open this page in Chrome, tap the <b>⋮</b> menu, then choose <b>Install app</b> or <b>Add to Home screen</b>.</p>'
+            : '<p><b>Computer:</b> In Chrome or Edge, choose the install icon in the address bar, or open the browser menu and choose <b>Install Starbound</b>.</p>';
+        modalContent.innerHTML = '<div class="modal-eyebrow">TAKE STARBOUND WITH YOU</div><h2>Install Starbound</h2><p>This browser did not offer a one-tap install prompt. Open Starbound in your device browser and use its install option:</p>' + platformSteps + '<p>If you are viewing this inside another app, use its menu to <b>Open in Chrome or Safari</b>, then try the install option there.</p><p><a href="' + new URL('./', location.href).href + '" target="_blank" rel="noopener">Open Starbound in a browser ↗</a></p>';
         modal.classList.remove('hidden');
       });
     })();
