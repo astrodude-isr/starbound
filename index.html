@@ -18,7 +18,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <main class="game-shell">
@@ -67,6 +67,7 @@
         <button class="asteroid-card" id="asteroid-destination"><span class="asteroid-badge">☄</span><span><b>ASTEROID BELT</b><small>UNMAPPED DEBRIS FIELD</small></span><span class="planet-state">↗</span></button>
         <div class="planet-list" id="planet-list"></div>
         <div class="journey-card"><div class="journey-top"><span>✦</span> YOUR JOURNEY</div><div class="journey-number"><b id="journey-count">01</b><span> / 10 SYSTEMS<br>DISCOVERED</span></div><div class="journey-track"><i id="journey-progress"></i></div><p>Explore every system to complete your star chart.</p></div>
+        <div class="contract-card" aria-live="polite"><div class="contract-head"><span>✦ ACTIVE CONTRACT</span><b>+8 ◈</b></div><strong>SURVEY 3 WORLDS</strong><div class="contract-track"><i id="contract-progress-fill"></i></div><p><span id="contract-progress">0 / 3</span> planets charted toward your next salvage reward.</p></div>
         <div class="rarity-key"><div class="section-heading"><span>ARTIFACT RARITY</span><span class="tiny-diamond">◆</span></div><div class="rarity-line"><i class="rarity-dot basic"></i>Basic<span>COMMON FINDS</span></div><div class="rarity-line"><i class="rarity-dot rare"></i>Rare<span>UNCOMMON</span></div><div class="rarity-line"><i class="rarity-dot legendary"></i>Legendary<span>EXCEPTIONAL</span></div><div class="rarity-line"><i class="rarity-dot godly"></i>Godly<span>MYTHIC</span></div></div>
       </aside>
     </section>
@@ -95,7 +96,7 @@
     <div class="update-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS · FLIGHT DIVISION</div><h1>GAME IS UPDATING</h1><p>Installing the latest Starbound update. Your journey will resume in a moment.</p><div class="update-progress" aria-hidden="true"><i></i></div><small>PLEASE KEEP THIS PAGE OPEN</small></div>
   </section>
   <script>window.STARBOUND_API_URL = 'https://tnfwdcjzehyiscledexo.supabase.co/functions/v1/starbound-accounts'; window.STARBOUND_API_KEY = 'sb_publishable_0qzcXNIm3xXdKyC5f24lNw_8wFSBIN9';</script>
-  <script src="game.js?v=13"></script>
+  <script src="game.js?v=14"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => {
