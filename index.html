@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Explore star systems, land on strange worlds, and battle planetary guardians in Starbound.">
+  <meta name="description" content="Play Starbound free in your browser: fly between star systems, explore 80 planets, land and collect upgrades, battle alien ships and planetary bosses, and play star mini-games.">
+  <link rel="canonical" href="https://astrodude-isr.github.io/starbound/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Starbound — Free Space Exploration Game">
+  <meta property="og:description" content="Explore 80 planets across 10 star systems, collect upgrades, fight aliens, and discover what lies beyond the frontier.">
+  <meta property="og:url" content="https://astrodude-isr.github.io/starbound/">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Starbound">
@@ -13,7 +18,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <main class="game-shell">
@@ -25,7 +30,7 @@
     <section class="game-layout">
       <aside class="left-rail">
         <div class="eyebrow">MISSION CONTROL</div>
-        <div class="pilot-card"><div class="pilot-avatar">IR</div><div><b>ROOKIE PILOT</b><small>EXPLORER CLASS I</small></div><div class="signal">●</div></div>
+        <div class="pilot-card"><div class="pilot-avatar">IR</div><div><b id="pilot-username">ROOKIE PILOT</b><small>EXPLORER CLASS I</small></div><div class="signal">●</div></div>
         <div class="stat-label"><span>HULL INTEGRITY</span><b id="hull-value">100%</b></div><div class="meter"><i id="hull-meter"></i></div>
         <div class="stat-label fuel-label"><span>ION FUEL</span><b id="fuel-value">100%</b></div><div class="meter fuel-meter"><i id="fuel-meter"></i></div>
         <div class="section-heading"><span>SHIP SYSTEMS</span><span class="tiny-diamond">◆</span></div>
@@ -67,7 +72,7 @@
     </section>
     <footer class="bottom-bar"><span>✳ &nbsp; INTERSTELLAR ROBOTICS</span><span>BUILT FOR THE CURIOUS <i>✦</i></span><button id="help-button">HOW TO PLAY ↗</button></footer>
   </main>
-  <section class="title-screen" id="title-screen" aria-label="Starbound start menu"><div class="title-orbit orbit-a"></div><div class="title-orbit orbit-b"></div><div class="title-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS PRESENTS</div><h1>STARBOUND</h1><p class="title-tagline">A universe of your own.</p><div id="launch-home" class="title-actions"><button class="title-primary" id="play-button">PLAY</button><button class="title-secondary" id="customize-button">CUSTOMISE ROCKET</button><button class="title-secondary" id="install-app-button">INSTALL STARBOUND APP</button></div><div id="rocket-customize" class="rocket-customize hidden"><div class="title-eyebrow">HANGAR · SHIP PAINT</div><h2>Choose your rocket</h2><div class="rocket-options"><button data-rocket="gold" class="rocket-option selected"><i class="swatch gold-swatch"></i><b>Interstellar Gold</b><small>BLACK · GOLD · TEAL</small></button><button data-rocket="ice" class="rocket-option"><i class="swatch ice-swatch"></i><b>Arctic Comet</b><small>SLATE · ICE · CYAN</small></button><button data-rocket="nova" class="rocket-option"><i class="swatch nova-swatch"></i><b>Nova Red</b><small>ONYX · CRIMSON · AMBER</small></button><button data-rocket="nebula" class="rocket-option"><i class="swatch nebula-swatch"></i><b>Nebula Violet</b><small>INDIGO · VIOLET · PINK</small></button></div><button class="title-secondary back-button" id="back-menu-button">BACK</button></div><small class="title-footer">WASD TO FLY · EXPLORE THE UNKNOWN</small></div><div class="title-stars"></div></section>
+  <section class="title-screen" id="title-screen" aria-label="Starbound start menu"><div class="title-orbit orbit-a"></div><div class="title-orbit orbit-b"></div><div class="title-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS PRESENTS</div><h1>STARBOUND</h1><p class="title-tagline">A universe of your own.</p><div id="launch-home" class="title-actions"><button class="title-primary" id="play-button">PLAY</button><button class="title-secondary" id="customize-button">CUSTOMISE ROCKET</button><button class="title-secondary" id="account-button">PLAYER ACCOUNT · CLOUD SAVE</button><button class="title-secondary" id="install-app-button">INSTALL STARBOUND APP</button></div><div id="rocket-customize" class="rocket-customize hidden"><div class="title-eyebrow">HANGAR · SHIP PAINT</div><h2>Choose your rocket</h2><div class="rocket-options"><button data-rocket="gold" class="rocket-option selected"><i class="swatch gold-swatch"></i><b>Interstellar Gold</b><small>BLACK · GOLD · TEAL</small></button><button data-rocket="ice" class="rocket-option"><i class="swatch ice-swatch"></i><b>Arctic Comet</b><small>SLATE · ICE · CYAN</small></button><button data-rocket="nova" class="rocket-option"><i class="swatch nova-swatch"></i><b>Nova Red</b><small>ONYX · CRIMSON · AMBER</small></button><button data-rocket="nebula" class="rocket-option"><i class="swatch nebula-swatch"></i><b>Nebula Violet</b><small>INDIGO · VIOLET · PINK</small></button></div><button class="title-secondary back-button" id="back-menu-button">BACK</button></div><small class="title-footer">WASD TO FLY · EXPLORE THE UNKNOWN</small></div><div class="title-stars"></div></section>
   <section class="instructions-screen hidden" id="instructions-screen" aria-label="How to play Starbound">
     <div class="instructions-card" role="dialog" aria-modal="true" aria-labelledby="instructions-title">
       <div class="title-mark">✦</div>
@@ -86,7 +91,8 @@
   <div class="modal hidden" id="modal"><div class="modal-card"><button id="close-modal" class="close-modal">×</button><div id="modal-content"></div></div></div>
   <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><div class="cutscene-space"><i></i><i></i><i></i><div class="cutscene-emblem" id="cutscene-emblem">✦</div></div><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
   <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>YOU DIED</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
-  <script src="game.js?v=8"></script>
+  <script>window.STARBOUND_API_URL = 'https://tnfwdcjzehyiscledexo.supabase.co/functions/v1/starbound-accounts'; window.STARBOUND_API_KEY = 'sb_publishable_0qzcXNIm3xXdKyC5f24lNw_8wFSBIN9';</script>
+  <script src="game.js?v=10"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));

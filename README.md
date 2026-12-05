@@ -30,3 +30,9 @@ Cockpit flight uses a perspective view: with W/S thrust, planets and asteroids g
 
 Starbound is a Progressive Web App and can be installed on supported phones, tablets, and computers. Open the game over HTTPS and choose **Install Starbound App** from the start screen. If the browser does not show an install prompt, open the link in Chrome or Safari and use the browser install option. On iPhone/iPad, use Safari **Share → Add to Home Screen**. Once loaded, the game files are cached for offline launch. The browser version remains available at https://astrodude-isr.github.io/starbound/.
 
+
+## Pilot accounts and cloud progress
+
+The start screen includes a player account panel. Players choose a unique username when they register and can change it later. After signing in, explored planets, collected upgrades, star challenges, boss victories, weapons, ship paint, salvage, and system upgrades sync automatically to their account.
+
+Cloud accounts use the deployed Supabase Edge Function and encrypted database configured in `player-save-api/supabase`. The project uses Supabase's Free plan, which has usage limits and can pause after a week of very low activity. It does not collect email addresses and does not currently support password recovery. Encryption keys are derived inside the server function from Supabase's private service-role credential; keep that credential stable or migrate saved data before rotating it.
