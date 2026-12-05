@@ -18,17 +18,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=8">
-  <style>
-    #servo-dialog { width: min(42rem, calc(100% - 2rem)); height: min(44rem, calc(100dvh - 2rem)); max-height: none; padding: 0; border: 1px solid #a78548; background: #101116; color: #ead9ae; }
-    #servo-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-    #servo-dialog::backdrop { background: #08090de0; }
-    .servo-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .75rem; border-bottom: 1px solid #a7854866; }
-    .servo-dialog-bar a { color: inherit; }
-    #ask-servo-button { display: grid; place-items: center; padding-block: .15rem; }
-    #ask-servo-button img { display: block; }
-    #servo-dialog iframe { width: 100%; height: 100%; border: 0; }
-  </style>
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <main class="game-shell">
@@ -82,14 +72,7 @@
     </section>
     <footer class="bottom-bar"><span>✳ &nbsp; INTERSTELLAR ROBOTICS</span><span>BUILT FOR THE CURIOUS <i>✦</i></span><button id="help-button">HOW TO PLAY ↗</button></footer>
   </main>
-  <section class="title-screen" id="title-screen" aria-label="Starbound start menu"><div class="title-orbit orbit-a"></div><div class="title-orbit orbit-b"></div><div class="title-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS PRESENTS</div><h1>STARBOUND</h1><p class="title-tagline">A universe of your own.</p><div id="launch-home" class="title-actions"><button class="title-primary" id="play-button">PLAY</button><button class="title-secondary" id="customize-button">CUSTOMISE ROCKET</button><button class="title-secondary" id="account-button">PLAYER ACCOUNT · CLOUD SAVE</button><button class="title-secondary" id="ask-servo-button" type="button" aria-haspopup="dialog" aria-label="Ask SERVO" title="Ask SERVO"><img src="/servo-mascot.png" alt="" width="54" height="49"></button><button class="title-secondary" id="install-app-button">INSTALL STARBOUND APP</button></div><div id="rocket-customize" class="rocket-customize hidden"><div class="title-eyebrow">HANGAR · SHIP PAINT</div><h2>Choose your rocket</h2><div class="rocket-options"><button data-rocket="gold" class="rocket-option selected"><i class="swatch gold-swatch"></i><b>Interstellar Gold</b><small>BLACK · GOLD · TEAL</small></button><button data-rocket="ice" class="rocket-option"><i class="swatch ice-swatch"></i><b>Arctic Comet</b><small>SLATE · ICE · CYAN</small></button><button data-rocket="nova" class="rocket-option"><i class="swatch nova-swatch"></i><b>Nova Red</b><small>ONYX · CRIMSON · AMBER</small></button><button data-rocket="nebula" class="rocket-option"><i class="swatch nebula-swatch"></i><b>Nebula Violet</b><small>INDIGO · VIOLET · PINK</small></button></div><button class="title-secondary back-button" id="back-menu-button">BACK</button></div><small class="title-footer">WASD TO FLY · EXPLORE THE UNKNOWN</small></div><div class="title-stars"></div></section>
-  <dialog id="servo-dialog" aria-label="Ask SERVO">
-    <div class="servo-dialog-bar">
-      <a href="https://isr-servo.heetshah0619.workers.dev/" target="_blank" rel="noopener">Open SERVO separately ↗</a>
-      <form method="dialog"><button class="title-secondary" type="submit" autofocus>Close</button></form>
-    </div>
-    <iframe title="SERVO chat" data-src="https://isr-servo.heetshah0619.workers.dev/"></iframe>
-  </dialog>
+  <section class="title-screen" id="title-screen" aria-label="Starbound start menu"><div class="title-orbit orbit-a"></div><div class="title-orbit orbit-b"></div><div class="title-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS PRESENTS</div><h1>STARBOUND</h1><p class="title-tagline">A universe of your own.</p><div id="launch-home" class="title-actions"><button class="title-primary" id="play-button">PLAY</button><button class="title-secondary" id="customize-button">CUSTOMISE ROCKET</button><button class="title-secondary" id="account-button">PLAYER ACCOUNT · CLOUD SAVE</button><button class="title-secondary" id="install-app-button">INSTALL STARBOUND APP</button></div><div id="rocket-customize" class="rocket-customize hidden"><div class="title-eyebrow">HANGAR · SHIP PAINT</div><h2>Choose your rocket</h2><div class="rocket-options"><button data-rocket="gold" class="rocket-option selected"><i class="swatch gold-swatch"></i><b>Interstellar Gold</b><small>BLACK · GOLD · TEAL</small></button><button data-rocket="ice" class="rocket-option"><i class="swatch ice-swatch"></i><b>Arctic Comet</b><small>SLATE · ICE · CYAN</small></button><button data-rocket="nova" class="rocket-option"><i class="swatch nova-swatch"></i><b>Nova Red</b><small>ONYX · CRIMSON · AMBER</small></button><button data-rocket="nebula" class="rocket-option"><i class="swatch nebula-swatch"></i><b>Nebula Violet</b><small>INDIGO · VIOLET · PINK</small></button></div><button class="title-secondary back-button" id="back-menu-button">BACK</button></div><small class="title-footer">WASD TO FLY · EXPLORE THE UNKNOWN</small></div><div class="title-stars"></div></section>
   <section class="instructions-screen hidden" id="instructions-screen" aria-label="How to play Starbound">
     <div class="instructions-card" role="dialog" aria-modal="true" aria-labelledby="instructions-title">
       <div class="title-mark">✦</div>
@@ -108,20 +91,62 @@
   <div class="modal hidden" id="modal"><div class="modal-card"><button id="close-modal" class="close-modal">×</button><div id="modal-content"></div></div></div>
   <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><div class="cutscene-space"><i></i><i></i><i></i><div class="cutscene-emblem" id="cutscene-emblem">✦</div></div><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
   <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>YOU DIED</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
+  <section class="update-screen hidden" id="update-screen" role="status" aria-live="assertive" aria-label="Game is updating">
+    <div class="update-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS · FLIGHT DIVISION</div><h1>GAME IS UPDATING</h1><p>Installing the latest Starbound update. Your journey will resume in a moment.</p><div class="update-progress" aria-hidden="true"><i></i></div><small>PLEASE KEEP THIS PAGE OPEN</small></div>
+  </section>
   <script>window.STARBOUND_API_URL = 'https://tnfwdcjzehyiscledexo.supabase.co/functions/v1/starbound-accounts'; window.STARBOUND_API_KEY = 'sb_publishable_0qzcXNIm3xXdKyC5f24lNw_8wFSBIN9';</script>
-  <script src="game.js?v=12"></script>
+  <script src="game.js?v=13"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+      window.addEventListener('load', () => {
+        const updateScreen = document.querySelector('#update-screen');
+        let registration;
+        let updateStartedAt = 0;
+        let isReloading = false;
+        let watchedWorker;
+        let hasController = !!navigator.serviceWorker.controller;
+        const showUpdateScreen = () => {
+          if (!updateStartedAt) {
+            updateStartedAt = Date.now();
+            window.dispatchEvent(new Event('starbound:updating'));
+          }
+          updateScreen.classList.remove('hidden');
+        };
+        const hideUpdateScreen = () => {
+          updateStartedAt = 0;
+          updateScreen.classList.add('hidden');
+        };
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hasController) {
+            hasController = true;
+            return;
+          }
+          showUpdateScreen();
+          if (isReloading) return;
+          isReloading = true;
+          const visibleFor = Date.now() - updateStartedAt;
+          window.setTimeout(() => location.reload(), Math.max(0, 1200 - visibleFor));
+        });
+        navigator.serviceWorker.register('./service-worker.js').then(value => {
+          registration = value;
+          const watchForUpdate = () => {
+            const worker = registration.installing;
+            if (!worker || worker === watchedWorker || !navigator.serviceWorker.controller) return;
+            watchedWorker = worker;
+            showUpdateScreen();
+            worker.addEventListener('statechange', () => {
+              if (worker.state === 'redundant' && !isReloading) hideUpdateScreen();
+            });
+          };
+          registration.addEventListener('updatefound', watchForUpdate);
+          watchForUpdate();
+          registration.update().catch(() => {});
+          window.setInterval(() => registration.update().catch(() => {}), 5 * 60 * 1000);
+        }).catch(() => {});
+      });
     }
     (() => {
       let installPrompt;
-      const servoDialog = document.querySelector('#servo-dialog');
-      const servoFrame = servoDialog.querySelector('iframe');
-      document.querySelector('#ask-servo-button').addEventListener('click', () => {
-        if (!servoFrame.hasAttribute('src')) servoFrame.src = servoFrame.dataset.src;
-        servoDialog.showModal();
-      });
       const installButton = document.querySelector('#install-app-button');
       const modal = document.querySelector('#modal');
       const modalContent = document.querySelector('#modal-content');
