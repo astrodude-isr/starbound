@@ -18,7 +18,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <main class="game-shell">
@@ -58,7 +58,7 @@
           <div class="board-hud hidden" id="board-hud"><b>BOARDING · <span id="enemy-ship-name">RAIDER VESSEL</span></b><span id="crew-status">CREW HOSTILE</span><span id="scrap-status">SALVAGE 8</span><span id="weapon-status">WEAPON PULSE BLASTER</span><span>WASD WALK · SPACE FIRE</span><span>Y USE ARMORY</span><span>F RETURN</span></div>
           <div class="surface-hud hidden" id="surface-hud"><b>ON FOOT · <span id="land-planet-name">VESPER</span></b><span id="suit-status">SUIT 100%</span><span>WASD WALK · C FIRST PERSON</span><span><kbd>SPACE</kbd> FIRE</span><span><kbd>Y</kbd> COLLECT</span><span><kbd>Q</kbd> TALK</span><span><kbd>F</kbd> RETURN TO SHIP</span><span class="artifact-distance" id="land-artifact-status">SCANNING FOR ARTIFACT</span></div>
           <div class="flight-controls" id="flight-controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> FLIGHT</span><i></i><span><kbd>SHIFT</kbd> BOOST</span><i></i><span><kbd>SPACE</kbd> FIRE</span><i></i><span><kbd>Y</kbd> LAND</span></div>
-          <div class="touch-controls" id="touch-controls" aria-label="Touch game controls"><div class="touch-pad"><button data-key="w" aria-label="Move up">▲</button><button data-key="a" aria-label="Move left">◀</button><button data-key="s" aria-label="Move down">▼</button><button data-key="d" aria-label="Move right">▶</button></div><div class="touch-actions"><button data-action="camera">CAMERA</button><button data-key="Shift">BOOST</button><button data-key=" " class="touch-fire">FIRE</button><button data-action="y">Y · INTERACT</button><button data-action="q">TALK</button><button data-action="f">TAKE OFF / EXIT</button></div></div>
+          <div class="touch-controls" id="touch-controls" aria-label="Touch game controls"><div class="touch-pad"><button data-key="w" aria-label="Move up">▲</button><button data-key="a" aria-label="Move left">◀</button><button data-key="s" aria-label="Move down">▼</button><button data-key="d" aria-label="Move right">▶</button></div><div class="touch-actions"><button data-action="pause" aria-label="Pause game">Ⅱ PAUSE</button><button data-action="camera">CAMERA</button><button data-key="Shift">BOOST</button><button data-key=" " class="touch-fire">FIRE</button><button data-action="y">Y · INTERACT</button><button data-action="q">TALK</button><button data-action="f">TAKE OFF / EXIT</button></div></div>
         </div>
         <div class="status-strip"><div><span class="strip-icon">⌖</span><span>DESTINATION</span><b id="destination-name">OPEN SPACE</b></div><div class="strip-separator"></div><div><span class="strip-icon gold">✦</span><span>PLANETS CHARTED</span><b id="artifact-count">0 / 80</b></div><div class="strip-separator"></div><div><span class="strip-icon">◈</span><span>SALVAGE</span><b id="scrap-count">8</b></div><div class="strip-separator"></div><div><span class="strip-icon">◷</span><span>FLIGHT TIME</span><b id="flight-time">00:00</b></div><div class="strip-spacer"></div><button id="map-button" class="map-button">✧ <span>STAR MAP</span><span>↗</span></button></div>
       </section>
@@ -100,7 +100,7 @@
     <iframe title="SERVO chat assistant" data-src="https://isr-servo.heetshah0619.workers.dev/"></iframe>
   </dialog>
   <script>window.STARBOUND_API_URL = 'https://tnfwdcjzehyiscledexo.supabase.co/functions/v1/starbound-accounts'; window.STARBOUND_API_KEY = 'sb_publishable_0qzcXNIm3xXdKyC5f24lNw_8wFSBIN9';</script>
-  <script src="game.js?v=14"></script>
+  <script src="game.js?v=15"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => {
