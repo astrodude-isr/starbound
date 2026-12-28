@@ -1,10 +1,10 @@
-const CACHE_NAME = 'starbound-app-v19';
+const CACHE_NAME = 'starbound-app-v20';
 const APP_FILES = [
   './',
   './index.html',
   './style.css?v=15',
-  './game.js?v=16',
-  './scene-art.js?v=1',
+  './game.js?v=17',
+  './cinematic-scenes.js?v=1',
   './fit-screen.js?v=1',
   './manifest.webmanifest',
   './favicon.ico',
