@@ -52,3 +52,14 @@ body.fit-screen{padding:0;overflow:hidden}
 .fit-screen .status-strip{height:34px;flex:0 0 34px}
 @media(max-width:620px){.header-actions{gap:5px}.fit-button{padding:7px 6px;font-size:8px}.fit-screen .brand small,.fit-screen .sound-button span{display:none}.fit-screen .fit-status{gap:5px;font-size:7px}.fit-screen .brand{gap:5px}.fit-screen .brand b{font-size:9px;letter-spacing:.5px}.fit-screen .brand-mark{width:23px;height:23px;font-size:14px}.fit-screen .deck-head{height:27px;flex-basis:27px}}
 @media(orientation:landscape) and (max-height:600px){.fit-screen .topbar{height:36px;flex-basis:36px}.fit-screen .deck-head{height:23px;flex-basis:23px}.fit-screen .touch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:150px;gap:3px}.fit-screen .touch-actions button{min-height:25px;padding:3px}.fit-screen .touch-controls{bottom:34px}.fit-screen .touch-pad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px)}}
+
+/* Animated scenes */
+.action-cutscene{background:#050812;display:block}
+.action-cutscene.hidden{display:none}
+#scene-animation{position:absolute;inset:0;width:100%;height:100%;display:block}
+.action-cutscene .cutscene-copy{position:absolute;left:0;right:0;bottom:12%;margin:0;gap:8px;pointer-events:none}
+.action-cutscene .cutscene-copy b{font-size:clamp(24px,5vw,50px)}
+.action-cutscene .cutscene-copy small{max-width:560px}
+.action-cutscene #cutscene-skip{top:max(18px,6vh);bottom:auto;right:max(18px,4vw);background:#0b101cdd}
+.action-cutscene .cutscene-letterbox{height:clamp(8px,2.5vh,28px);animation:none;pointer-events:none}
+@media(max-height:480px){.action-cutscene .cutscene-copy{bottom:8%;gap:4px}.action-cutscene .cutscene-copy small{font-size:10px}.action-cutscene #cutscene-skip{top:12px;padding:7px 10px}}

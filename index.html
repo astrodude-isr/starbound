@@ -18,7 +18,7 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <main class="game-shell">
@@ -91,7 +91,7 @@
     </div>
   </section>
   <div class="modal hidden" id="modal"><div class="modal-card"><button id="close-modal" class="close-modal">×</button><div id="modal-content"></div></div></div>
-  <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><div class="cutscene-space"><i></i><i></i><i></i><div class="cutscene-emblem" id="cutscene-emblem">✦</div></div><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
+  <div class="action-cutscene hidden" id="action-cutscene" role="status" aria-live="polite"><canvas id="scene-animation" aria-hidden="true"></canvas><div class="cutscene-copy"><span id="cutscene-label">MISSION MOMENT</span><b id="cutscene-title">A NEW CHAPTER</b><small id="cutscene-caption">The stars are waiting.</small></div><button id="cutscene-skip">SKIP SCENE »</button><div class="cutscene-letterbox top"></div><div class="cutscene-letterbox bottom"></div></div>
   <div class="game-overlay hidden" id="death-overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><div class="modal-eyebrow">FLIGHT RECORDER · SIGNAL LOST</div><h2>YOU DIED</h2><p>Your ship or explorer suit was destroyed. Try again and head back into the stars.</p><button class="modal-action" id="retry-button">TRY AGAIN</button></div></div>
   <section class="update-screen hidden" id="update-screen" role="status" aria-live="assertive" aria-label="Game is updating">
     <div class="update-card"><div class="title-mark">✦</div><div class="title-eyebrow">INTERSTELLAR ROBOTICS · FLIGHT DIVISION</div><h1>GAME IS UPDATING</h1><p>Installing the latest Starbound update. Your journey will resume in a moment.</p><div class="update-progress" aria-hidden="true"><i></i></div><small>PLEASE KEEP THIS PAGE OPEN</small></div>
@@ -101,7 +101,8 @@
     <iframe title="SERVO chat assistant" data-src="https://isr-servo.heetshah0619.workers.dev/"></iframe>
   </dialog>
   <script>window.STARBOUND_API_URL = 'https://tnfwdcjzehyiscledexo.supabase.co/functions/v1/starbound-accounts'; window.STARBOUND_API_KEY = 'sb_publishable_0qzcXNIm3xXdKyC5f24lNw_8wFSBIN9';</script>
-  <script src="game.js?v=15"></script>
+  <script src="scene-art.js?v=1"></script>
+  <script src="game.js?v=16"></script>
   <script src="fit-screen.js?v=1"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
