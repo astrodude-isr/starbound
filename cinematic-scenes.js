@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 5800;
   const PI = Math.PI, TAU = PI * 2;
-  let frame = 0, started = 0, scene = 'travel', hue = 205;
+  let frame = 0, started = 0, scene = 'travel', hue = 205, guardian = null;
   const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
   const smooth = v => { v=clamp(v); return v*v*(3-2*v); };
   const mix = (a,b,t) => a+(b-a)*t;
@@ -204,6 +204,75 @@
     }
   }
 
+  function guardianVictory(raw,t) {
+    const color=/^#[\da-f]{6}$/i.test(guardian?.color||'')?guardian.color:'#f2c46e';
+    const reveal=smooth(raw/.25), fracture=smooth((raw-.25)/.35);
+    const dissolve=smooth((raw-.57)/.36), reward=smooth((raw-.67)/.22);
+    terrain(.25+t*.65,true);
+    // The camera pushes toward the sentinel, then pulls back as its core opens.
+    const zoom=1+Math.sin(clamp(raw/.82)*PI)*.25;
+    ctx.save();ctx.translate(500,295);ctx.scale(zoom,zoom);ctx.translate(-500,-295);
+    ellipse(500,393,92*(1-dissolve*.6),16,'rgba(0,0,0,.38)');
+    glow(500,299,115+fracture*35,color+'55');
+    const outline=[[0,-77],[49,-40],[61,25],[36,60],[-36,60],[-61,25],[-49,-40]];
+    const facets=outline.map((a,i)=>[a,outline[(i+1)%outline.length],[0,-4]]);
+    ctx.save();ctx.translate(500,318+(1-reveal)*22);
+    ctx.rotate(Math.sin(raw*17)*fracture*(1-dissolve)*.025);
+    ctx.save();ctx.globalAlpha=1-dissolve;
+    const pattern=guardian?.pattern||'ring';
+    const crest=pattern==='frost'||pattern==='beam'?32:19;
+    for(const side of [-1,1]){
+      poly([[side*28,-40],[side*52,-54-crest],[side*56,-20],[side*43,-9]],'#353541',color);
+      poly([[side*49,-16],[side*77,-28],[side*66,15],[side*53,29]],'#292c38',color);
+    }
+    ctx.restore();
+    for(let i=0;i<facets.length;i++){
+      const a=(i+.5)*TAU/facets.length-PI/2;
+      ctx.save();
+      ctx.translate(Math.cos(a)*dissolve*(65+hash(i,1)*50),
+        Math.sin(a)*dissolve*65+dissolve*dissolve*32);
+      ctx.rotate((hash(i,4)-.5)*dissolve*2);
+      ctx.globalAlpha=1-dissolve*.86;
+      const g=ctx.createLinearGradient(-35,-65,45,65);
+      g.addColorStop(0,'#667080');g.addColorStop(.45,'#34242e');g.addColorStop(1,'#171b29');
+      poly(facets[i],g,color);
+      if(fracture>0){
+        ctx.globalAlpha=fracture*(1-dissolve);
+        ctx.strokeStyle='#fff0cd';ctx.lineWidth=1+fracture*2;
+        ctx.beginPath();ctx.moveTo(...facets[i][0]);ctx.lineTo(0,-4);ctx.stroke();
+      }
+      ctx.restore();
+    }
+    if(dissolve<.95){
+      ctx.globalAlpha=1-dissolve;
+      glow(0,-4,26+fracture*28,color);
+      ellipse(0,-4,9+fracture*5,9+fracture*5,'#fff2cf');
+      ellipse(-17,-30,5,7,color);ellipse(17,-30,5,7,color);
+    }
+    ctx.restore();
+    const burst=clamp((raw-.34)/.6);
+    for(let i=0;i<150;i++){
+      const a=hash(i,41)*TAU, r=(20+hash(i,42)*205)*burst;
+      const x=500+Math.cos(a)*r, y=310+Math.sin(a)*r*.68+burst*burst*30;
+      const alpha=burst*(1-burst)*2.5;
+      if(alpha<=0)continue;
+      ctx.fillStyle='rgba(255,220,159,'+Math.min(1,alpha)+')';
+      ctx.fillRect(x,y,1+hash(i,43)*3,1+hash(i,44)*3);
+    }
+    if(fracture>0){
+      const wave=clamp((raw-.43)/.5);
+      ctx.save();ctx.globalAlpha=1-wave;
+      ring(500,310,20+wave*230,color,raw*2);ctx.restore();
+    }
+    if(reward>0){
+      const y=302-Math.sin(reward*PI/2)*35;
+      glow(500,y,58*reward,'rgba(255,201,95,.65)');
+      ctx.save();ctx.globalAlpha=reward;
+      poly([[500,y-18],[512,y],[500,y+18],[488,y]],'#f8ce78','#fff3c9');
+      ctx.restore();
+    }
+    ctx.restore();
+  }
   function draw(raw) {
     const rect=canvas.getBoundingClientRect();
     const dpr=Math.min(devicePixelRatio||1,1.6);
@@ -215,7 +284,9 @@
     ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050914';ctx.fillRect(0,0,w,h);
     ctx.setTransform(scale,0,0,scale,-Math.max(0,(1000-visible)/2)*scale,(h-600*scale)/2);
     textures(hue);
-    if(scene==='landing'||scene==='departure'){
+    if(scene==='victory'){
+      guardianVictory(raw,t);
+    } else if(scene==='landing'||scene==='departure'){
       const p=scene==='landing'?t:1-t;
       terrain(p,scene==='landing');
       const size=mix(20,61,p), x=mix(360,515,p), y=mix(130,350,p);
@@ -332,7 +403,7 @@
     duration,
     start(title,label,context={}){
       cancelAnimationFrame(frame);
-      scene=kind(title,label);hue=colorHue(context.color);started=performance.now();
+      scene=kind(title,label);hue=colorHue(context.color);guardian=context.guardian||null;started=performance.now();
       draw(reduced.matches ? .75 : 0);frame=requestAnimationFrame(tick);
     },
     stop(){cancelAnimationFrame(frame);}
