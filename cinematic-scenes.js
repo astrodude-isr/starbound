@@ -6,6 +6,26 @@
   const duration = 5800;
   const PI = Math.PI, TAU = PI * 2;
   let frame = 0, started = 0, scene = 'travel', hue = 205, guardian = null;
+  const launchArt=new Image();
+  const launchParts={};
+  // Clip the supplied illustration into independently moving pieces.
+  const partPaths={
+    left:'M 433 443 Q 416 475 401 510 Q 385 543 384 616 L 373 824 Q 369 859 382 881 L 391 905 Q 421 923 454 901 L 465 868 L 459 510 Q 451 478 433 443 Z',
+    right:'M 590 443 Q 612 480 626 513 Q 643 553 643 619 L 656 828 Q 660 860 644 882 L 635 905 Q 603 921 573 901 L 562 868 L 566 510 Q 578 475 590 443 Z',
+    stage:'M 456 461 L 570 461 L 570 817 Q 574 846 555 864 L 552 893 Q 516 922 474 895 L 469 862 Q 451 848 454 815 Z',
+    fairLeft:'M 512 22 Q 473 50 451 119 Q 445 141 446 178 L 446 434 Q 447 455 461 469 L 512 469 Z',
+    fairRight:'M 512 22 Q 551 50 573 119 Q 579 141 578 178 L 578 434 Q 577 455 563 469 L 512 469 Z'
+  };
+  launchArt.onload=()=>{
+    for(const [name,path] of Object.entries(partPaths)){
+      const layer=document.createElement('canvas');
+      layer.width=1024;layer.height=930;
+      const paint=layer.getContext('2d');
+      paint.clip(new Path2D(path));paint.drawImage(launchArt,0,0);
+      launchParts[name]=layer;
+    }
+  };
+  launchArt.src='mars-launch.png';
   const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
   const smooth = v => { v=clamp(v); return v*v*(3-2*v); };
   const mix = (a,b,t) => a+(b-a)*t;
@@ -204,6 +224,92 @@
     }
   }
 
+  let marsTexture;
+  function mars(x,y,r) {
+    if(!marsTexture){
+      marsTexture=document.createElement('canvas');marsTexture.width=marsTexture.height=240;
+      const c=marsTexture.getContext('2d'), im=c.createImageData(240,240);
+      for(let j=0;j<240;j++)for(let i=0;i<240;i++){
+        const nx=(i-119.5)/118,ny=(j-119.5)/118,d=nx*nx+ny*ny;
+        if(d>1)continue;
+        const z=Math.sqrt(1-d), n=fbm(Math.atan2(nx,z)*5+12,Math.asin(ny)*7+3);
+        const light=clamp(-nx*.45-ny*.4+z*.7,.09,1), k=(j*240+i)*4;
+        im.data[k]=(120+n*115)*light;im.data[k+1]=(43+n*69)*light;
+        im.data[k+2]=(25+n*38)*light;im.data[k+3]=255;
+      }
+      c.putImageData(im,0,0);
+    }
+    glow(x,y,r*1.12,'rgba(221,105,60,.25)');
+    ctx.drawImage(marsTexture,x-r,y-r,r*2,r*2);
+  }
+  function launchPlume(x,y,raw,amount=1) {
+    if(amount<=0)return;
+    ctx.save();ctx.globalAlpha*=amount;
+    const length=155+Math.sin(raw*95+x)*18;
+    glow(x,y+28,70,'rgba(255,129,33,.55)');
+    const fire=ctx.createLinearGradient(0,y,0,y+length);
+    fire.addColorStop(0,'#fffbe0');fire.addColorStop(.28,'#ffd46e');
+    fire.addColorStop(.7,'rgba(255,101,25,.8)');fire.addColorStop(1,'rgba(255,66,10,0)');
+    poly([[x-18,y],[x+18,y],[x+12,y+length*.48],[x,y+length],[x-12,y+length*.48]],fire);
+    for(let i=0;i<34;i++){
+      const p=(hash(i,x)+raw*2.8)%1;
+      ctx.fillStyle='rgba(255,218,132,'+(1-p)+')';
+      ctx.fillRect(x+(hash(i,7)-.5)*35*p,y+p*length,2,3);
+    }
+    ctx.restore();
+  }
+  function launchSequence(raw,t) {
+    space(raw,1.2+raw*2);
+    mars(785-35*t,180,120+12*t);
+    if(!launchParts.stage){
+      craft(500,290,42,-.35,.1,0,raw*8);
+      return;
+    }
+    const boosters=smooth((raw-.28)/.25), fairing=smooth((raw-.53)/.25);
+    const stageDrop=smooth((raw-.75)/.23), escape=smooth((raw-.72)/.28);
+    // The illustrated stages share the same coordinate system before separation.
+    ctx.save();ctx.translate(500,mix(72,52,t));ctx.scale(.31,.31);ctx.translate(-512,0);
+    ctx.save();ctx.translate(0,stageDrop*690);
+    launchPlume(512,902,raw,1-stageDrop);
+    ctx.drawImage(launchParts.stage,0,0);ctx.restore();
+    for(const [name,x,side] of [['left',420,-1],['right',608,1]]){
+      ctx.save();ctx.translate(x+side*boosters*440,760+boosters*410);
+      ctx.rotate(side*boosters*.85);ctx.translate(-x,-760);
+      launchPlume(x,900,raw,1-boosters);
+      ctx.drawImage(launchParts[name],0,0);ctx.restore();
+    }
+    ctx.restore();
+    // The ship is visible behind the two opening fairing halves.
+    if(fairing>0){
+      ctx.save();ctx.globalAlpha=clamp(fairing*5);
+      ctx.translate(500+escape*115,158-escape*105);
+      ctx.rotate(-PI/2+escape*.55);
+      craft(0,0,15+escape*5,-.25,.06,0,raw*8);ctx.restore();
+    }
+    ctx.save();ctx.translate(500,mix(72,52,t));ctx.scale(.31,.31);ctx.translate(-512,0);
+    for(const [name,side] of [['fairLeft',-1],['fairRight',1]]){
+      ctx.save();ctx.translate(512+side*fairing*370,469+fairing*120);
+      ctx.rotate(side*fairing*.65);ctx.translate(-512,-469);
+      ctx.drawImage(launchParts[name],0,0);ctx.restore();
+    }
+    ctx.restore();
+    // Begin with the supplied Mars artwork, then transition into the staged shot.
+    const artFade=1-smooth((raw-.13)/.14);
+    if(artFade>0&&launchArt.complete&&launchArt.naturalWidth){
+      ctx.save();ctx.globalAlpha=artFade;
+      ctx.translate(500,300);ctx.scale(1+raw*.2,1+raw*.2);ctx.translate(-500,-300);
+      const s=600/1536, left=500-512*s, right=500+512*s;
+      ctx.save();ctx.translate(left,0);ctx.scale(-1,1);
+      ctx.drawImage(launchArt,0,0,280,1536,0,0,left,600);ctx.restore();
+      ctx.save();ctx.translate(1000,0);ctx.scale(-1,1);
+      ctx.drawImage(launchArt,700,0,324,1536,0,0,1000-right,600);ctx.restore();
+      ctx.drawImage(launchArt,left,0,1024*s,600);ctx.restore();
+    }
+    const phase=raw<.28?'MARS ASCENT':raw<.53?'BOOSTER SEPARATION':raw<.78?'FAIRING SEPARATION':'SHIP DEPLOYED';
+    ctx.save();ctx.fillStyle='rgba(4,9,19,.72)';ctx.fillRect(410,32,180,24);
+    ctx.font='10px monospace';ctx.textAlign='center';ctx.fillStyle='#f1ce83';
+    ctx.fillText(phase,500,48);ctx.restore();
+  }
   function guardianVictory(raw,t) {
     const color=/^#[\da-f]{6}$/i.test(guardian?.color||'')?guardian.color:'#f2c46e';
     const reveal=smooth(raw/.25), fracture=smooth((raw-.25)/.35);
@@ -284,7 +390,9 @@
     ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#050914';ctx.fillRect(0,0,w,h);
     ctx.setTransform(scale,0,0,scale,-Math.max(0,(1000-visible)/2)*scale,(h-600*scale)/2);
     textures(hue);
-    if(scene==='victory'){
+    if(scene==='launch'){
+      launchSequence(raw,t);
+    } else if(scene==='victory'){
       guardianVictory(raw,t);
     } else if(scene==='landing'||scene==='departure'){
       const p=scene==='landing'?t:1-t;
@@ -313,19 +421,7 @@
       craft(500,310,28+Math.sin(raw*PI)*10,-.4,.03,raw*.2,raw*9);
     } else {
       space(raw,scene==='travel'?1.5:.35);
-      if(scene==='launch'){
-        // Fly past a lit orbital station as the craft clears the launch corridor.
-        ctx.save();ctx.translate(170-250*t,325);ctx.rotate(-.1);
-        poly([[-220,-190],[115,-120],[150,100],[-220,200]],'#242938','#c5a46a');
-        for(let i=0;i<9;i++){
-          const x=-180+i*38;
-          poly([[x,-120],[x+15,-115],[x+22,115],[x+4,120]],'#485364');
-          glow(x+10,-95,12,'rgba(255,200,108,.7)');
-        }
-        ctx.restore();
-        world(820-40*t,125,105);
-        craft(mix(320,620,t),mix(355,255,t),mix(36,47,t),-.35,.13,.16*Math.sin(raw*PI),raw*8);
-      }else if(scene==='dock'||scene==='repair'){
+      if(scene==='dock'||scene==='repair'){
         ctx.save();ctx.translate(710-50*t,260);ctx.rotate(-.08);
         poly([[-100,-115],[100,-150],[260,-80],[260,85],[90,145],[-110,95],[-145,0]],'#252a39','#bc995b');
         for(let i=0;i<5;i++){
@@ -395,16 +491,16 @@
   }
   function tick(now){
     if(overlay.classList.contains('hidden'))return;
-    const p=clamp((now-started)/duration);
-    draw(reduced.matches ? .75 : p);
+    const p=clamp((now-started)/(scene==='launch'?9000:duration));
+    draw(reduced.matches ? (scene==='launch' ? .95 : .75) : p);
     if(p<1)frame=requestAnimationFrame(tick);
   }
   window.StarboundScenes={
-    duration,
+    get duration(){return scene==='launch'?9000:duration;},
     start(title,label,context={}){
       cancelAnimationFrame(frame);
       scene=kind(title,label);hue=colorHue(context.color);guardian=context.guardian||null;started=performance.now();
-      draw(reduced.matches ? .75 : 0);frame=requestAnimationFrame(tick);
+      draw(reduced.matches ? (scene==='launch' ? .95 : .75) : 0);frame=requestAnimationFrame(tick);
     },
     stop(){cancelAnimationFrame(frame);}
   };
