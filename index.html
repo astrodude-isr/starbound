@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#08090d">
   <meta name="description" content="Play Starbound free in your browser: fly between star systems, explore 80 planets, land and collect upgrades, battle alien ships and planetary bosses, and play star mini-games.">
   <link rel="canonical" href="https://astrodude-isr.github.io/starbound/">
@@ -18,14 +18,15 @@
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <main class="game-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Interstellar Robotics home"><span class="brand-mark">✳</span><span><b>INTERSTELLAR</b><small>ROBOTICS · FLIGHT DIVISION</small></span></a>
       <div class="header-status"><span class="live-dot"></span> EXPLORATION LOG <span id="log-count">01</span><span class="header-divider"></span> SECTOR <b id="sector-code-top">ORION–7</b></div>
-      <button class="sound-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+      <div class="header-actions"><button class="fit-button" id="fit-screen" type="button" aria-pressed="false">⛶ <span>FIT TO SCREEN</span></button><button class="sound-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button></div>
+      <div class="fit-status" aria-label="Ship status"><span>HULL <b id="fit-hull">100%</b></span><span>FUEL <b id="fit-fuel">100%</b></span></div>
     </header>
     <section class="game-layout">
       <aside class="left-rail">
@@ -101,6 +102,7 @@
   </dialog>
   <script>window.STARBOUND_API_URL = 'https://tnfwdcjzehyiscledexo.supabase.co/functions/v1/starbound-accounts'; window.STARBOUND_API_KEY = 'sb_publishable_0qzcXNIm3xXdKyC5f24lNw_8wFSBIN9';</script>
   <script src="game.js?v=15"></script>
+  <script src="fit-screen.js?v=1"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       window.addEventListener('load', () => {
