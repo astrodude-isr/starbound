@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 5800;
   const PI = Math.PI, TAU = PI * 2;
-  let frame = 0, started = 0, scene = 'travel', hue = 205, guardian = null;
+  let frame = 0, started = 0, scene = 'travel', hue = 205, guardian = null, rocketPaint = null;
   const launchArt=new Image();
   const launchParts={};
   // Clip the supplied illustration into independently moving pieces.
@@ -159,7 +159,19 @@
   const glass=[[-.55,.43,-.32],[-.55,.43,.32],[.25,.72,.26],[.8,.4,0],[.25,.72,-.26]];
   face(glass,'#52a6bd',true);
   face([glass[0],glass[4],glass[3],[-.7,.43,0]],'#39758d');
-  function craft(x,y,size,yaw,pitch,roll,t) {
+  function craft(x,y,size,yaw,pitch,roll,t,withBoosters=true) {
+    if(window.StarboundRocket){
+      ctx.save();ctx.translate(x,y);ctx.rotate(PI/2+pitch*.25+roll*.15);
+      const scale=size*3.85/52;ctx.scale(scale,scale);
+      const flame=ctx.createLinearGradient(0,22,0,47+Math.sin(t*30)*3);
+      flame.addColorStop(0,'#fff9d8');flame.addColorStop(.3,'#ffbd55');
+      flame.addColorStop(1,'#fa642200');
+      for(const dx of (withBoosters?[-9,0,9]:[0])){
+        poly([[dx-2.6,22],[dx,47+Math.sin(t*30+dx)*3],[dx+2.6,22]],flame);
+      }
+      if(window.StarboundRocket.draw(ctx,rocketPaint,withBoosters)){ctx.restore();return;}
+      ctx.restore();
+    }
     const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
     function rotate(v){
       let [a,b,c]=v;
@@ -284,7 +296,7 @@
       ctx.save();ctx.globalAlpha=clamp(fairing*5);
       ctx.translate(500+escape*115,158-escape*105);
       ctx.rotate(-PI/2+escape*.55);
-      craft(0,0,15+escape*5,-.25,.06,0,raw*8);ctx.restore();
+      craft(0,0,15+escape*5,-.25,.06,0,raw*8,false);ctx.restore();
     }
     ctx.save();ctx.translate(500,mix(72,52,t));ctx.scale(.31,.31);ctx.translate(-512,0);
     for(const [name,side] of [['fairLeft',-1],['fairRight',1]]){
@@ -499,7 +511,8 @@
     get duration(){return scene==='launch'?9000:duration;},
     start(title,label,context={}){
       cancelAnimationFrame(frame);
-      scene=kind(title,label);hue=colorHue(context.color);guardian=context.guardian||null;started=performance.now();
+      scene=kind(title,label);hue=colorHue(context.color);guardian=context.guardian||null;
+      rocketPaint=context.rocket||null;started=performance.now();
       draw(reduced.matches ? (scene==='launch' ? .95 : .75) : 0);frame=requestAnimationFrame(tick);
     },
     stop(){cancelAnimationFrame(frame);}
